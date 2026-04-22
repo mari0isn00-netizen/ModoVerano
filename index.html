@@ -202,6 +202,7 @@ body::after{
 .day-chip.is-gym{border-color:var(--accent)30}
 .day-chip.is-hiit{border-color:var(--blue)30}
 .day-chip.is-cardio{border-color:var(--orange)30}
+.day-chip.is-abs{border-color:var(--purple)30}
 .day-chip.is-today{background:var(--bg3);border-width:2px}
 .chip-dot{width:7px;height:7px;border-radius:50%;margin:4px auto 0}
 
@@ -230,6 +231,7 @@ body::after{
 .plan-day.is-gym{border-color:var(--accent)25}
 .plan-day.is-hiit{border-color:var(--blue)25}
 .plan-day.is-cardio{border-color:var(--orange)25}
+.plan-day.is-abs{border-color:var(--purple)25}
 .plan-hdr{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;gap:10px}
 .plan-body{display:none;padding:0 18px 16px;border-top:1px solid var(--border)}
 .plan-body.open{display:block}
@@ -1067,34 +1069,36 @@ async function loadState() {
 //  EXERCISE DATABASE
 // ═══════════════════════════════════════════════════════
 const EX = {
-  'lat-pulldown':    { name:'Jalón al Pecho',             muscle:'espalda', color:'#38BDF8', sets:3, reps:[12,10,10], rest:90,  vid:'CAwf7n6Luuc', tips:['No uses impulso con el cuerpo','Baja con codos, no con las manos','Pecho alto cuando bajas la barra'] },
-  'seated-row':      { name:'Remo Sentado Máquina',       muscle:'espalda', color:'#38BDF8', sets:2, reps:[12,10],    rest:90,  vid:'GZbfZ033f74', tips:['Saca el pecho al tirar','Lleva el agarre hacia la cintura','Junta los omóplatos al final'] },
-  'pullover':        { name:'Pullover Mancuerna',          muscle:'espalda', color:'#38BDF8', sets:2, reps:[12,10],    rest:75,  vid:'9fiZFQRfBGY', tips:['Tumbado en banco, brazos extendidos','Siente el estiramiento en el dorsal','Baja sin doblar codos en exceso'] },
-  'lat-pulldown-e2': { name:'Jalón al Pecho',              muscle:'espalda', color:'#38BDF8', sets:3, reps:[12,10,8],  rest:90,  vid:'CAwf7n6Luuc', tips:['Agarre medio-ancho','Pecho alto, baja al pecho','Aprieta dorsales abajo'] },
-  'tricep-push':     { name:'Tríceps en Polea',            muscle:'tríceps', color:'#FF69B4', sets:3, reps:[12,10,8],  rest:60,  vid:'2-LAMcpzODU', tips:['Codos pegados al cuerpo','Empuja hacia abajo con fuerza','Sube controlando la tensión'] },
-  'tricep-overhead': { name:'Tríceps Francés / Sobre Cab.',muscle:'tríceps', color:'#FF69B4', sets:2, reps:[12,10],    rest:60,  vid:'_gsUck-7f2o', tips:['Codos apuntando al techo','Baja controlado detrás de la cabeza','No muevas los codos hacia los lados'] },
-  'crunch':          { name:'Crunch Abdominal',            muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[20,20,20,20], rest:45, vid:'Xyd_fa5zoEU', tips:['Sube solo con abdomen, movimiento corto','No tires del cuello','Exhala al subir, inhala al bajar'] },
-  'side-plank':      { name:'Plancha Lateral',             muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[35,35,35,35], rest:45, isTime:true, vid:'K2VljzCC16g', tips:['Hombro encima del codo','Cadera arriba todo el rato','Cuerpo en línea recta'] },
-  'plank':           { name:'Plancha',                     muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[45,45,45,45], rest:45, isTime:true, vid:'ASdvN_XEl_c', tips:['Cuerpo perfectamente recto','Abdomen muy apretado hacia dentro','Respira con normalidad'] },
-  'rev-crunch':      { name:'Reverse Crunch',              muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[15,15,15,15], rest:45, vid:'hyv14_1QMLA', tips:['Sube la cadera del suelo','Aprieta el core, no impulso','Baja muy controlado'] },
-  'leg-raise':       { name:'Leg Raises',                  muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[12,12,12,12], rest:45, vid:'JB2oyawG9KI', tips:['Piernas lo más rectas posible','Baja lento sin tocar el suelo','Aprieta el core'] },
-  'hyperextension':  { name:'Hiperextensión Lumbar',       muscle:'lumbar',  color:'#FACC15', sets:4, reps:[15,15,15,15], rest:60, vid:'ph3pBvXVIAM', tips:['Sube hasta alinear el cuerpo','No hiperextendas en exceso','Aprieta glúteos arriba'] },
-  'chest-press':     { name:'Chest Press Máquina',         muscle:'pecho',   color:'#BCFF00', sets:3, reps:[12,10,8],  rest:90,  vid:'Dv_GiTuiStg', tips:['Espalda pegada al respaldo','Hombros abajo y atrás','Empuja sin rebotar arriba'] },
-  'incline-press':   { name:'Press Inclinado Mancuernas',  muscle:'pecho',   color:'#BCFF00', sets:3, reps:[12,10,10], rest:90,  vid:'DbFgdOJnKww', tips:['Banco 30–45°, no más','Baja hasta que sientas el estiramiento','Mantén escápulas juntas'] },
-  'pec-deck':        { name:'Pec Deck / Apertura Cable',   muscle:'pecho',   color:'#BCFF00', sets:2, reps:[12,10],    rest:60,  vid:'Z57CtFmRMxA', tips:['Codos ligeramente doblados','Estiramiento completo en la apertura','Junta con fuerza del pecho, no brazos'] },
-  'shoulder-press':  { name:'Press Hombro Máquina',        muscle:'hombro',  color:'#FFD700', sets:3, reps:[12,10,8],  rest:90,  vid:'qEwKCR5JCog', tips:['Espalda bien apoyada','Aprieta abdomen, no arquees lumbar','Sube sin bloquear los codos'] },
-  'lateral-raise':   { name:'Elevaciones Laterales',       muscle:'hombro',  color:'#FFD700', sets:3, reps:[12,10,8],  rest:60,  vid:'3VcKaXpzqRo', tips:['Codos ligeramente doblados','Sube hasta altura del hombro','Baja muy lento'] },
-  'reverse-fly':     { name:'Pájaros / Reverse Fly',       muscle:'hombro',  color:'#FFD700', sets:2, reps:[12,10],    rest:60,  vid:'ttvfGg9d76c', tips:['Inclina el torso hacia delante','Abre con hombro posterior','No encoja el cuello'] },
-  'bicep-curl':      { name:'Curl Bíceps Mancuernas',      muscle:'bíceps',  color:'#A78BFA', sets:3, reps:[12,10,8],  rest:60,  vid:'ykJmrZ5v0Oo', tips:['Codo quieto pegado al cuerpo','Sin balanceo','Baja controlado'] },
-  'hammer-curl':     { name:'Curl Martillo',                muscle:'bíceps',  color:'#A78BFA', sets:2, reps:[12,10],    rest:60,  vid:'zC3nMdGQJIg', tips:['Agarre neutro (pulgar arriba)','Codo fijo, no balancees','Trabaja braquial y bíceps'] },
-  'leg-press':       { name:'Prensa de Piernas',           muscle:'piernas', color:'#E879F9', sets:3, reps:[15,15,15], rest:90,  vid:'IZxyjW7MPJQ', tips:['Pies firmes y bien apoyados','No bloquees las rodillas arriba','Baja controlado hasta ~90°'] },
-  'leg-press-e2':    { name:'Prensa de Piernas',           muscle:'piernas', color:'#E879F9', sets:4, reps:[15,15,20,25], rest:90, vid:'IZxyjW7MPJQ', tips:['Las últimas series más ligeras','Rodillas bien alineadas','Fuerza de talón al subir'] },
-  'leg-curl':        { name:'Curl Femoral Tumbado',        muscle:'piernas', color:'#E879F9', sets:4, reps:[15,15,20,25], rest:75, vid:'Orxowest56U', tips:['Aprieta isquios arriba','Baja lento, no lo sueltes','Cadera pegada al banco'] },
-  'goblet-squat':    { name:'Sentadilla Goblet',           muscle:'piernas', color:'#E879F9', sets:3, reps:[15,15,20], rest:75,  vid:'MxsFDhcyFyE', tips:['Pecho arriba y mirada al frente','Rodillas siguiendo la punta del pie','Talones en el suelo siempre'] },
-  'lunges':          { name:'Zancadas',                    muscle:'piernas', color:'#E879F9', sets:3, reps:[15,15,20], rest:75,  vid:'D7KaRcUTQeE', tips:['Torso erguido, core activo','Rodilla delantera no pasa el pie','Paso grande, no pequeño'] },
-  'leg-press-e3':    { name:'Prensa de Piernas',           muscle:'piernas', color:'#E879F9', sets:4, reps:[15,15,20,25], rest:90, vid:'IZxyjW7MPJQ', tips:['Últimas series: progresión en peso','Fuerza simétrica en ambas piernas','Control total al bajar'] },
-  'hiit-intervals':  { name:'HIIT Interválico',            muscle:'cardio',  color:'#38BDF8', sets:1, reps:[1], rest:0, isCardio:true, vid:'ml6cT4AZf0Q', tips:['5 min calentamiento andando','10–12 rondas: 30s sprint / 30s caminata','5 min vuelta a la calma andando','Mantén corazón 75–85% FC máx en sprints'] },
-  'cardio-liss':     { name:'Cardio LISS',                 muscle:'cardio',  color:'#FF6B2B', sets:1, reps:[1], rest:0, isCardio:true, vid:'auHHuXDo2C8', tips:['30–45 min: bici, elíptica o cinta','Zona aeróbica: 60–70% FC máx','Conversación posible pero te cansas','Ideal para quemar grasa sin fatiga muscular'] },
+  'lat-pulldown':     { name:'Jalón al Pecho',             muscle:'espalda', color:'#38BDF8', sets:3, reps:[12,10,10], rest:90,  vid:'SALxEARiMkw', tips:['No uses impulso con el cuerpo','Baja con codos, no con las manos','Pecho alto cuando bajas la barra'] },
+  'seated-row':       { name:'Remo Sentado Máquina',       muscle:'espalda', color:'#38BDF8', sets:2, reps:[12,10],    rest:90,  vid:'xQNrFHEMhI4', tips:['Saca el pecho al tirar','Lleva el agarre hacia la cintura','Junta los omóplatos al final'] },
+  'pullover':         { name:'Pullover Mancuerna',          muscle:'espalda', color:'#38BDF8', sets:2, reps:[12,10],    rest:75,  vid:'ZB5UstTnbec', tips:['Tumbado en banco, brazos extendidos','Siente el estiramiento en el dorsal','Baja sin doblar codos en exceso'] },
+  'lat-pulldown-e2':  { name:'Jalón al Pecho',              muscle:'espalda', color:'#38BDF8', sets:3, reps:[12,10,8],  rest:90,  vid:'SALxEARiMkw', tips:['Agarre medio-ancho','Pecho alto, baja al pecho','Aprieta dorsales abajo'] },
+  'tricep-push':      { name:'Tríceps en Polea',            muscle:'tríceps', color:'#FF69B4', sets:3, reps:[12,10,8],  rest:60,  vid:'_w-HpW70nSQ', tips:['Codos pegados al cuerpo','Empuja hacia abajo con fuerza','Sube controlando la tensión'] },
+  'tricep-overhead':  { name:'Tríceps Francés / Sobre Cab.',muscle:'tríceps', color:'#FF69B4', sets:2, reps:[12,10],    rest:60,  vid:'ztYiyFDaiaE', tips:['Codos apuntando al techo','Baja controlado detrás de la cabeza','No muevas los codos hacia los lados'] },
+  'crunch':           { name:'Crunch Abdominal',            muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[20,20,20,20], rest:45, vid:'mQXtBG4RfJk', tips:['Sube solo con abdomen, movimiento corto','No tires del cuello','Exhala al subir, inhala al bajar'] },
+  'side-plank':       { name:'Plancha Lateral',             muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[35,35,35,35], rest:45, isTime:true, vid:'hq_0YlyfqGM', tips:['Hombro encima del codo','Cadera arriba todo el rato','Cuerpo en línea recta'] },
+  'plank':            { name:'Plancha',                     muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[45,45,45,45], rest:45, isTime:true, vid:'pSHjTRCQxIw', tips:['Cuerpo perfectamente recto','Abdomen muy apretado hacia dentro','Respira con normalidad'] },
+  'rev-crunch':       { name:'Reverse Crunch',              muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[15,15,15,15], rest:45, vid:'gAyTBB4lm3I', tips:['Sube la cadera del suelo','Aprieta el core, no impulso','Baja muy controlado'] },
+  'leg-raise':        { name:'Leg Raises',                  muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[12,12,12,12], rest:45, vid:'l4kQd9eWclI', tips:['Piernas lo más rectas posible','Baja lento sin tocar el suelo','Aprieta el core'] },
+  'hyperextension':   { name:'Hiperextensión Lumbar',       muscle:'lumbar',  color:'#FACC15', sets:4, reps:[15,15,15,15], rest:60, vid:'ph3pBvXVIAM', tips:['Sube hasta alinear el cuerpo','No hiperextendas en exceso','Aprieta glúteos arriba'] },
+  'bicycle-crunch':   { name:'Crunch Bicicleta',            muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[20,20,20,20], rest:30, vid:'PQBiJzZ6aVI', tips:['Toca el codo con la rodilla opuesta','Rota el torso, no solo el codo','Lumbar pegada al suelo siempre'] },
+  'mountain-climber': { name:'Mountain Climber',            muscle:'abdomen', color:'#FF6B2B', sets:4, reps:[30,30,30,30], rest:30, isTime:true, vid:'ixxk9Qfn61o', tips:['Espalda recta como en plancha','Core muy apretado todo el rato','Lleva las rodillas al pecho alternando'] },
+  'chest-press':      { name:'Chest Press Máquina',         muscle:'pecho',   color:'#BCFF00', sets:3, reps:[12,10,8],  rest:90,  vid:'n8TOta_pfr4', tips:['Espalda pegada al respaldo','Hombros abajo y atrás','Empuja sin rebotar arriba'] },
+  'incline-press':    { name:'Press Inclinado Mancuernas',  muscle:'pecho',   color:'#BCFF00', sets:3, reps:[12,10,10], rest:90,  vid:'8ipDBCaGRdY', tips:['Banco 30–45°, no más','Baja hasta que sientas el estiramiento','Mantén escápulas juntas'] },
+  'pec-deck':         { name:'Pec Deck / Apertura Cable',   muscle:'pecho',   color:'#BCFF00', sets:2, reps:[12,10],    rest:60,  vid:'Z57CtFmRMxA', tips:['Codos ligeramente doblados','Estiramiento completo en la apertura','Junta con fuerza del pecho, no brazos'] },
+  'shoulder-press':   { name:'Press Hombro Máquina',        muscle:'hombro',  color:'#FFD700', sets:3, reps:[12,10,8],  rest:90,  vid:'qEwKCR5JCog', tips:['Espalda bien apoyada','Aprieta abdomen, no arquees lumbar','Sube sin bloquear los codos'] },
+  'lateral-raise':    { name:'Elevaciones Laterales',       muscle:'hombro',  color:'#FFD700', sets:3, reps:[12,10,8],  rest:60,  vid:'XPPfnSEATJA', tips:['Codos ligeramente doblados','Sube hasta altura del hombro','Baja muy lento'] },
+  'reverse-fly':      { name:'Pájaros / Reverse Fly',       muscle:'hombro',  color:'#FFD700', sets:2, reps:[12,10],    rest:60,  vid:'ttvfGg9d76c', tips:['Inclina el torso hacia delante','Abre con hombro posterior','No encoja el cuello'] },
+  'bicep-curl':       { name:'Curl Bíceps Mancuernas',      muscle:'bíceps',  color:'#A78BFA', sets:3, reps:[12,10,8],  rest:60,  vid:'ykJmrZ5v0Oo', tips:['Codo quieto pegado al cuerpo','Sin balanceo','Baja controlado'] },
+  'hammer-curl':      { name:'Curl Martillo',                muscle:'bíceps',  color:'#A78BFA', sets:2, reps:[12,10],    rest:60,  vid:'TwD-YGVP4Bk', tips:['Agarre neutro (pulgar arriba)','Codo fijo, no balancees','Trabaja braquial y bíceps'] },
+  'leg-press':        { name:'Prensa de Piernas',           muscle:'piernas', color:'#E879F9', sets:3, reps:[15,15,15], rest:90,  vid:'K5n2vg3oZa4', tips:['Pies firmes y bien apoyados','No bloquees las rodillas arriba','Baja controlado hasta ~90°'] },
+  'leg-press-e2':     { name:'Prensa de Piernas',           muscle:'piernas', color:'#E879F9', sets:4, reps:[15,15,20,25], rest:90, vid:'K5n2vg3oZa4', tips:['Las últimas series más ligeras','Rodillas bien alineadas','Fuerza de talón al subir'] },
+  'leg-press-e3':     { name:'Prensa de Piernas',           muscle:'piernas', color:'#E879F9', sets:4, reps:[15,15,20,25], rest:90, vid:'K5n2vg3oZa4', tips:['Últimas series: progresión en peso','Fuerza simétrica en ambas piernas','Control total al bajar'] },
+  'leg-curl':         { name:'Curl Femoral Tumbado',        muscle:'piernas', color:'#E879F9', sets:4, reps:[15,15,20,25], rest:75, vid:'Orxowest56U', tips:['Aprieta isquios arriba','Baja lento, no lo sueltes','Cadera pegada al banco'] },
+  'goblet-squat':     { name:'Sentadilla Goblet',           muscle:'piernas', color:'#E879F9', sets:3, reps:[15,15,20], rest:75,  vid:'2LnkzQ7paAc', tips:['Pecho arriba y mirada al frente','Rodillas siguiendo la punta del pie','Talones en el suelo siempre'] },
+  'lunges':           { name:'Zancadas',                    muscle:'piernas', color:'#E879F9', sets:3, reps:[15,15,20], rest:75,  vid:'D7KaRcUTQeE', tips:['Torso erguido, core activo','Rodilla delantera no pasa el pie','Paso grande, no pequeño'] },
+  'hiit-intervals':   { name:'HIIT Interválico',            muscle:'cardio',  color:'#38BDF8', sets:1, reps:[1], rest:0, isCardio:true, vid:'ml6cT4AZf0Q', tips:['5 min calentamiento andando','10–12 rondas: 30s sprint / 30s caminata','5 min vuelta a la calma andando','Mantén corazón 75–85% FC máx en sprints'] },
+  'cardio-liss':      { name:'Cardio LISS',                 muscle:'cardio',  color:'#FF6B2B', sets:1, reps:[1], rest:0, isCardio:true, vid:'auHHuXDo2C8', tips:['30–45 min: bici, elíptica o cinta','Zona aeróbica: 60–70% FC máx','Conversación posible pero te cansas','Ideal para quemar grasa sin fatiga muscular'] },
 };
 
 // ═══════════════════════════════════════════════════════
@@ -1105,28 +1109,28 @@ const SCHEDULES = {
     { day:'Lunes',     short:'L', type:'gym',    label:'ENTRENO 1', focus:'Espalda · Tríceps · Abs · Pecho · Pierna',   exercises:['lat-pulldown','seated-row','pullover','tricep-push','tricep-overhead','crunch','hyperextension','chest-press','leg-press'] },
     { day:'Martes',    short:'M', type:'hiit',   label:'INTERVÁLICO', focus:'HIIT 30 min · Quema máxima',                exercises:['hiit-intervals'] },
     { day:'Miércoles', short:'X', type:'gym',    label:'ENTRENO 2', focus:'Hombro · Pierna · Bíceps · Lumbar · Espalda', exercises:['shoulder-press','lateral-raise','reverse-fly','leg-press-e2','leg-curl','goblet-squat','lunges','bicep-curl','hyperextension','lat-pulldown-e2'] },
-    { day:'Jueves',    short:'J', type:'rest',   label:'DESCANSO',  focus:'—', exercises:[] },
+    { day:'Jueves',    short:'J', type:'abs',    label:'ABS COMPLETO', focus:'Core · Oblicuos · Lumbar — Sesión completa de abdomen', exercises:['crunch','bicycle-crunch','rev-crunch','leg-raise','plank','side-plank','mountain-climber','hyperextension'] },
     { day:'Viernes',   short:'V', type:'gym',    label:'ENTRENO 3', focus:'Pecho · Bíceps · Abs · Tríceps · Hombro · Pierna', exercises:['chest-press','incline-press','pec-deck','bicep-curl','hammer-curl','crunch','rev-crunch','tricep-push','lateral-raise','leg-press-e3'] },
     { day:'Sábado',    short:'S', type:'cardio', label:'CARDIO',    focus:'Cardio LISS 35–45 min',                       exercises:['cardio-liss'] },
-    { day:'Domingo',   short:'D', type:'rest',   label:'DESCANSO',  focus:'—', exercises:[] },
+    { day:'Domingo',   short:'D', type:'abs',    label:'ABS COMPLETO', focus:'Core · Oblicuos — Sesión de abdomen activo', exercises:['crunch','bicycle-crunch','plank','rev-crunch','leg-raise','mountain-climber','side-plank'] },
   ],
   B: [
     { day:'Lunes',     short:'L', type:'gym',    label:'ENTRENO 3', focus:'Pecho · Bíceps · Abs · Tríceps · Hombro · Pierna', exercises:['chest-press','incline-press','pec-deck','bicep-curl','hammer-curl','crunch','rev-crunch','tricep-push','lateral-raise','leg-press-e3'] },
     { day:'Martes',    short:'M', type:'hiit',   label:'INTERVÁLICO', focus:'HIIT 30 min · Quema máxima',                exercises:['hiit-intervals'] },
     { day:'Miércoles', short:'X', type:'gym',    label:'ENTRENO 2', focus:'Hombro · Pierna · Bíceps · Lumbar · Espalda', exercises:['shoulder-press','lateral-raise','reverse-fly','leg-press-e2','leg-curl','goblet-squat','lunges','bicep-curl','hyperextension','lat-pulldown-e2'] },
-    { day:'Jueves',    short:'J', type:'rest',   label:'DESCANSO',  focus:'—', exercises:[] },
+    { day:'Jueves',    short:'J', type:'abs',    label:'ABS COMPLETO', focus:'Core · Oblicuos · Lumbar — Sesión completa de abdomen', exercises:['crunch','bicycle-crunch','rev-crunch','leg-raise','plank','side-plank','mountain-climber','hyperextension'] },
     { day:'Viernes',   short:'V', type:'gym',    label:'ENTRENO 1', focus:'Espalda · Tríceps · Abs · Pecho · Pierna',   exercises:['lat-pulldown','seated-row','pullover','tricep-push','tricep-overhead','crunch','hyperextension','chest-press','leg-press'] },
     { day:'Sábado',    short:'S', type:'cardio', label:'CARDIO',    focus:'Cardio LISS 35–45 min',                       exercises:['cardio-liss'] },
-    { day:'Domingo',   short:'D', type:'rest',   label:'DESCANSO',  focus:'—', exercises:[] },
+    { day:'Domingo',   short:'D', type:'abs',    label:'ABS COMPLETO', focus:'Core · Oblicuos — Sesión de abdomen activo', exercises:['crunch','bicycle-crunch','plank','rev-crunch','leg-raise','mountain-climber','side-plank'] },
   ],
   D: [
     { day:'Lunes',     short:'L', type:'gym',    label:'DESCARGA E1', focus:'Espalda · Abs — Volumen reducido 60%',      exercises:['lat-pulldown','seated-row','crunch','hyperextension','chest-press'] },
     { day:'Martes',    short:'M', type:'hiit',   label:'CARDIO SUAVE', focus:'Caminata 30 min o movilidad',              exercises:['cardio-liss'] },
     { day:'Miércoles', short:'X', type:'gym',    label:'DESCARGA E2', focus:'Hombro · Pierna — Volumen reducido 60%',    exercises:['shoulder-press','lateral-raise','goblet-squat','bicep-curl','hyperextension'] },
-    { day:'Jueves',    short:'J', type:'rest',   label:'DESCANSO',  focus:'—', exercises:[] },
+    { day:'Jueves',    short:'J', type:'abs',    label:'ABS SUAVE',   focus:'Core ligero — Descarga activa',             exercises:['crunch','plank','rev-crunch','leg-raise','mountain-climber'] },
     { day:'Viernes',   short:'V', type:'gym',    label:'DESCARGA E3', focus:'Pecho · Tríceps · Abs — Volumen reducido 60%', exercises:['chest-press','pec-deck','crunch','tricep-push','leg-press'] },
-    { day:'Sábado',    short:'S', type:'cardio', label:'CARDIO',    focus:'Cardio suave 30 min',                          exercises:['cardio-liss'] },
-    { day:'Domingo',   short:'D', type:'rest',   label:'DESCANSO',  focus:'—', exercises:[] },
+    { day:'Sábado',    short:'S', type:'cardio', label:'CARDIO',      focus:'Cardio suave 30 min',                       exercises:['cardio-liss'] },
+    { day:'Domingo',   short:'D', type:'abs',    label:'ABS SUAVE',   focus:'Core ligero — Descarga activa',             exercises:['plank','side-plank','rev-crunch','mountain-climber'] },
   ]
 };
 
@@ -1351,7 +1355,7 @@ function renderWeekStrip() {
     const done = S.completedDays[ds];
     const isToday = i === di;
     const chip = document.createElement('div');
-    const typeClass = { gym:'is-gym', hiit:'is-hiit', cardio:'is-cardio' }[day.type] || '';
+    const typeClass = { gym:'is-gym', hiit:'is-hiit', cardio:'is-cardio', abs:'is-abs' }[day.type] || '';
     chip.className = 'day-chip ' + typeClass + (isToday ? ' is-today' : '');
     chip.onclick = () => { sfx('tap'); switchView('plan', document.querySelector('[data-view="plan"]')); };
     chip.innerHTML = `
@@ -1374,7 +1378,7 @@ function renderPlan() {
   container.innerHTML = '';
   DAYS.forEach((day, i) => {
     const div = document.createElement('div');
-    const typeClass = { gym:'is-gym', hiit:'is-hiit', cardio:'is-cardio' }[day.type] || '';
+    const typeClass = { gym:'is-gym', hiit:'is-hiit', cardio:'is-cardio', abs:'is-abs' }[day.type] || '';
     div.className = 'plan-day ' + typeClass;
     const tagClass = { gym:'tag-g', hiit:'tag-b', cardio:'tag-o', rest:'tag-m' }[day.type] || 'tag-m';
     const hdr = document.createElement('div');
@@ -1741,11 +1745,9 @@ function loadVideo() {
     const wrap = document.getElementById('wk-videoWrap');
     if (!wrap) return;
     wrap.innerHTML = `<iframe
-      src="https://www.youtube.com/embed/${ex.vid}?autoplay=1&rel=0&modestbranding=1&playsinline=1"
-      allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+      src="https://www.youtube.com/embed/${ex.vid}?rel=0&playsinline=1"
+      allow="autoplay; fullscreen; encrypted-media"
       allowfullscreen
-      loading="eager"
-      referrerpolicy="origin"
       style="position:absolute;inset:0;width:100%;height:100%;border:none"></iframe>`;
   } catch(e) {}
 }
